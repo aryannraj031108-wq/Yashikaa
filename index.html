@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Script Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #fff5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .title {
+            font-family: 'Pacifico', cursive;
+            color: #ff3b3f;
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        button {
+            padding: 14px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #yesBtn {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        #noBtn {
+            background: #1f2a44;
+            color: white;
+            position: absolute;
+        }
+
+        .subtext {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #999;
+        }
+
+        /* FINAL SCREEN */
+        .final-screen {
+            background: #fff0f5;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .final-text {
+            color: #ff3b3f;
+            font-size: 42px;
+            text-align: center;
+        }
+
+        .heart {
+            font-size: 60px;
+            margin-top: 20px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="title">
+    Will you be my<br>Valentine? ❤️
+</div>
+
+<div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<div class="subtext">(Please say yes 🥺)</div>
+
+<script>
+let scale = 1;
+let noClicks = 0;
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+const noTexts = [
+    "No",
+    "Please 😢",
+    "You'll break my heart 💔",
+    "Do you not love me? 😭",
+    "WE'EV BEEN TOGETHER FOR 3 YEARS COMMONNN",
+    "Last chance 😔",
+    "Just press Yes already 😤"
+];
+
+function moveNoButton() {
+
+    if (navigator.vibrate) navigator.vibrate(200);
+
+    scale += 0.2;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    noClicks++;
+    noBtn.innerText = noTexts[Math.min(noClicks, noTexts.length - 1)];
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+function massiveConfetti() {
+    const duration = 4000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 12,
+            spread: 140,
+            startVelocity: 55,
+            origin: { x: Math.random(), y: Math.random() - 0.2 }
+        });
+
+        if (Date.now() < end) requestAnimationFrame(frame);
+    })();
+}
+
+function showFinalScreen() {
+    document.body.innerHTML = `
+        <div class="final-screen">
+            <div class="final-text">
+                Thank you shoti baby,<br>
+                i love youu! 😘
+            </div>
+            <div class="heart">❤️</div>
+        </div>
+    `;
+
+    massiveConfetti();
+}
+
+yesBtn.addEventListener("click", showFinalScreen);
+noBtn.addEventListener("touchstart", e => { e.preventDefault(); moveNoButton(); });
+noBtn.addEventListener("click", moveNoButton);
+
+</script>
+
+</body>
+</html>
